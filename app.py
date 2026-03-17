@@ -3,13 +3,10 @@ import requests
 
 app = Flask(__name__)
 
-# Replace this with your actual registration number
-MY_REG_NO = "FA23-BCS-021"
-
 @app.route('/solve', methods=['GET'])
 def solve():
     # Allow overriding via query parameter if needed
-    reg_no = request.args.get('reg', MY_REG_NO)
+    reg_no = request.args.get('reg')
     
     # Extract the last two digits of the registration number
     # Assuming format like XX23-XXX-021 where the last two digits are "21"
